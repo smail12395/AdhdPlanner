@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? "").replace(/\/+$/, "");
 
 // Tokens live in module memory (not localStorage) so they are not trivially
 // readable by third-party scripts. The browser also receives an HttpOnly
