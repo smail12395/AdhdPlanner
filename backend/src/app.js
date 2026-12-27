@@ -30,6 +30,13 @@ app.use(express.json({ limit: "100kb" }));
 app.use(cookieParser());
 if (env.nodeEnv !== "test") app.use(morgan("tiny"));
 
+app.get("/", (_req, res) => res.json({
+  service: "adhd-planner-api",
+  version: "v1",
+  health: "/api/v1/health"
+}));
+app.get(["/favicon.ico", "/favicon.png"], (_req, res) => res.status(204).end());
+
 app.use("/api/v1/health", healthRoutes);
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/users", userRoutes);
