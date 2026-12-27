@@ -97,6 +97,7 @@ export default function BrainDump() {
       description: item.notes || "",
       priority: item.priority,
       category: item.category || "",
+      energyRequired: "medium",
       estimatedMinutes: item.estimatedMinutes || "",
       dueDate: item.dueDate
         ? new Date(item.dueDate).toISOString().slice(0, 16)
@@ -111,6 +112,7 @@ export default function BrainDump() {
         title: conversionForm.title,
         description: conversionForm.description,
         priority: conversionForm.priority,
+        energyRequired: conversionForm.energyRequired,
         category: conversionForm.category || undefined,
         estimatedMinutes: conversionForm.estimatedMinutes
           ? Number(conversionForm.estimatedMinutes)
@@ -241,6 +243,12 @@ export default function BrainDump() {
                 <input className="input" type="number" min="1" max="1440" value={conversionForm.estimatedMinutes} onChange={(e) => setConversionForm({ ...conversionForm, estimatedMinutes: e.target.value })} />
               </div>
             </div>
+            <label className="field-label">ENERGY NEEDED</label>
+            <select className="input" value={conversionForm.energyRequired} onChange={e => setConversionForm({ ...conversionForm, energyRequired: e.target.value })}>
+              <option value="low">Low · light effort</option>
+              <option value="medium">Medium · steady effort</option>
+              <option value="high">High · deep work</option>
+            </select>
             <label className="field-label">CATEGORY</label>
             <input className="input" value={conversionForm.category} onChange={(e) => setConversionForm({ ...conversionForm, category: e.target.value })} />
             <label className="field-label">DUE DATE</label>

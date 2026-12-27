@@ -4,6 +4,7 @@ import {
   Inbox,
   LayoutDashboard,
   ListTodo,
+  Timer,
   UserRound,
   Wind
 } from "lucide-react";
@@ -11,6 +12,7 @@ import {
 const navItems = [
   ["Overview", "/", LayoutDashboard],
   ["Brain Dump", "/brain-dump", Inbox],
+  ["Focus", "/focus", Timer],
   ["Tasks", "/tasks", ListTodo],
   ["Daily Planner", "/planner/daily", CalendarDays],
   ["Weekly Planner", "/planner/weekly", CalendarDays],

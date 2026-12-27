@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   CalendarDays, Check, CheckCircle2, Circle, Clock3,
-  Inbox, LayoutDashboard, ListTodo, Plus, Search, Sparkles,
+  Inbox, LayoutDashboard, ListTodo, Plus, Sparkles, Timer,
   UserRound, Wind, X
 } from "lucide-react";
 import { rankTasks } from "@adhd-planner/core";
@@ -12,6 +12,7 @@ import { GettingStarted } from "../components/GettingStarted.jsx";
 const navItems = [
   ["Overview", LayoutDashboard],
   ["Brain Dump", Inbox],
+  ["Focus", Timer],
   ["Tasks", ListTodo],
   ["Daily Planner", CalendarDays],
   ["Weekly Planner", CalendarDays],
@@ -116,6 +117,7 @@ export default function Dashboard() {
               onClick={() => {
                 const routes = {
                   "Brain Dump": "/brain-dump",
+                  Focus: "/focus",
                   Tasks: "/tasks",
                   "Daily Planner": "/planner/daily",
                   "Weekly Planner": "/planner/weekly",
@@ -161,7 +163,7 @@ export default function Dashboard() {
             <div className={`connection ${connected ? "online" : ""}`}>
               <span /> {connected ? "Synced" : "Not synced"}
             </div>
-            <button className="icon-button" aria-label="Search"><Search size={18} /></button>
+            <button className="icon-button" aria-label="Search tasks" onClick={() => navigate("/tasks")}><ListTodo size={18} /></button>
             <div className="avatar small-avatar">Y</div>
           </div>
         </header>
@@ -187,7 +189,7 @@ export default function Dashboard() {
           <section className="stat-grid">
             <div className="stat-card accent-card">
               <div className="stat-icon"><CheckCircle2 size={18}/></div>
-              <span>DAILY PROGRESS</span>
+              <span>LIST PROGRESS</span>
               <div className="stat-value">{progress}<small>%</small></div>
               <div className="progress-track"><div style={{ width: `${progress}%` }} /></div>
               <p>{completed} of {tasks.length} tasks completed</p>
@@ -201,7 +203,7 @@ export default function Dashboard() {
             <div className="stat-card">
               <div className="stat-icon peach"><Clock3 size={18}/></div>
               <span>FOCUS TIME</span>
-              <div className="stat-value">25<small>min</small></div>
+              <button className="focus-launch" onClick={() => navigate("/focus")}>Start <small>focus →</small></button>
               <p>A gentle place to begin</p>
             </div>
           </section>
@@ -209,7 +211,7 @@ export default function Dashboard() {
           <section className="content-grid">
             <div className="panel task-panel">
               <div className="panel-heading">
-                <div><div className="eyebrow">MAKE SPACE FOR WHAT MATTERS</div><h2>Today's tasks</h2></div>
+                <div><div className="eyebrow">MAKE SPACE FOR WHAT MATTERS</div><h2>Your tasks</h2></div>
                 <button className="text-button" onClick={() => setShowComposer(true)}><Plus size={16}/> Add task</button>
               </div>
 
@@ -236,7 +238,7 @@ export default function Dashboard() {
                 ))}
                 {tasks.length === 0 && <div className="empty-state">Your list is clear. Add a small task when you're ready.</div>}
               </div>
-              <button className="view-all" onClick={() => setActiveNav("My tasks")}>View all tasks <span>→</span></button>
+              <button className="view-all" onClick={() => navigate("/tasks")}>View all tasks <span>→</span></button>
             </div>
 
             <div className="panel rescue-panel">
@@ -258,7 +260,7 @@ export default function Dashboard() {
                   <div className="suggestion" key={task._id}>
                     <span className="suggestion-number">0{index + 1}</span>
                     <div><strong>{task.title}</strong><small>{task.estimatedMinutes ?? "Flexible"} min · {task.energyRequired ?? "medium"} energy</small></div>
-                    <span className="score">{task.score}</span>
+                    <button className="text-button" onClick={() => navigate(`/focus?task=${task._id}`)}>Focus</button>
                   </div>
                 )) : <div className="empty-state">No open tasks. Enjoy the breathing room.</div>}
               </div>

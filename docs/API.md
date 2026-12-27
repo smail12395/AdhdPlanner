@@ -33,6 +33,11 @@ All authenticated endpoints require `Authorization: Bearer <access-token>`.
 - `POST /api/v1/tasks/:id/skip`
 - `POST /api/v1/tasks/:id/reschedule`
 - `POST /api/v1/tasks/recurring/generate`
+- `GET /api/v1/tasks/suggestions?energyLevel=low&availableMinutes=30`
+
+Suggestions return up to three task objects with a numeric `score`.
+Task create and patch accept `energyRequired` with `low`, `medium`, or
+`high`. The default is `medium`.
 
 `GET /api/v1/tasks` supports `search`, `status`, `priority`, `category`,
 `dueFrom`, `dueTo`, `sort`, `page`, `limit`, and `includeMeta=true`.
@@ -63,6 +68,46 @@ When `includeMeta=true`, the response includes `data` and pagination metadata:
 
 Inbox items support `search`, `status`, `limit`, and `page` query parameters.
 Conversion creates a user-owned task and marks the inbox item processed.
+The conversion body may include `energyRequired` with the same values.
+
+## Focus sessions
+
+### GET /api/v1/focus-sessions?limit=20
+
+Returns `{ "data": [...] }` sorted newest first. Limit is an integer
+from 1 to 100 and defaults to 20. Results belong to the current user.
+
+### POST /api/v1/focus-sessions
+
+Records a finished or stopped session. Example body
+
+```json
+{
+  "taskId": null,
+  "startedAt": "2026-12-27T10:00:00.000Z",
+  "endedAt": "2026-12-27T10:25:00.000Z",
+  "durationSeconds": 1500,
+  "outcome": "completed"
+}
+```
+
+`taskId` is optional and must refer to an owned task when supplied.
+Timestamps are ISO UTC strings. End must be at or after start.
+`durationSeconds` is active time excluding pauses, from 1 to 86400.
+`outcome` is `completed` or `stopped`. Success returns HTTP 201 and
+`{ "data": { ...session } }`. Validation failures return HTTP 400.
+Timers run on the client and are saved explicitly after ending. A native
+client can implement the same timer with its platform clock and use these
+endpoints for history. A session does not automatically complete its task.
+
+## Client integration
+
+The HTTP API is independent of the web UI. Windows and Android clients can
+use the deployed API origin plus `/api/v1`, JSON bodies, and the Bearer
+access token returned by login. Use the existing refresh endpoint when
+the access token expires. The browser client also supports cookies.
+Use ISO timestamps for instants and the user's IANA timezone for local
+calendar display. Preserve the version prefix when adding clients.
 
 ## Time blocks
 

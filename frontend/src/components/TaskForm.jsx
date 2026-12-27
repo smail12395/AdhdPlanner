@@ -10,6 +10,7 @@ export function TaskForm({ initial = {}, onSubmit, onCancel, submitLabel = "Save
     title: initial.title || "",
     description: initial.description || "",
     priority: initial.priority || "medium",
+    energyRequired: initial.energyRequired || "medium",
     status: initial.status || "todo",
     category: initial.category || "",
     estimatedMinutes: initial.estimatedMinutes || "",
@@ -56,6 +57,7 @@ export function TaskForm({ initial = {}, onSubmit, onCancel, submitLabel = "Save
       title: form.title,
       description: form.description,
       priority: form.priority,
+      energyRequired: form.energyRequired,
       status: form.status,
       category: form.category || undefined,
       estimatedMinutes: form.estimatedMinutes
@@ -130,6 +132,12 @@ export function TaskForm({ initial = {}, onSubmit, onCancel, submitLabel = "Save
           </select>
         </div>
       </div>
+      <label className="field-label">ENERGY NEEDED</label>
+      <select className="input" value={form.energyRequired} onChange={(e) => setForm({ ...form, energyRequired: e.target.value })}>
+        <option value="low">Low · light effort</option>
+        <option value="medium">Medium · steady effort</option>
+        <option value="high">High · deep work</option>
+      </select>
       <label className="field-label">CATEGORY</label>
       <input className="input" value={form.category} onChange={(e) => setForm({ ...form, category: e.target.value })} />
       <label className="field-label">ESTIMATED MINUTES</label>

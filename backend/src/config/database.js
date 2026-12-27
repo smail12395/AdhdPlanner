@@ -1,10 +1,8 @@
 import mongoose from "mongoose";
 import dns from "node:dns";
 import { env } from "./env.js";
-import { Task } from "../models/Task.js";
 
 let connectionPromise;
-let taskIndexesPromise;
 
 function isSrvDnsFailure(error) {
   return error?.code === "ECONNREFUSED" && error?.syscall === "querySrv";
@@ -65,12 +63,5 @@ export async function connectDatabase() {
   }
 
   await connectionPromise;
-  if (!taskIndexesPromise) {
-    taskIndexesPromise = Task.syncIndexes().catch((error) => {
-      taskIndexesPromise = undefined;
-      throw error;
-    });
-  }
-  await taskIndexesPromise;
   return true;
 }

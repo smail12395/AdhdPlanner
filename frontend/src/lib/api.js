@@ -157,6 +157,12 @@ function queryString(query = {}) {
 }
 
 export const api = {
+  getFocusSessions: (limit = 20) => request(`/focus-sessions${queryString({ limit })}`),
+  createFocusSession: (session) => request("/focus-sessions", {
+    method: "POST",
+    body: JSON.stringify(session)
+  }),
+  getTaskSuggestions: (context = {}) => request(`/tasks/suggestions${queryString(context)}`),
   getDashboard: () => request("/dashboard"),
   getTasks: (query = {}) => request(`/tasks${queryString(query)}`),
   getTask: (id) => request(`/tasks/${id}`),

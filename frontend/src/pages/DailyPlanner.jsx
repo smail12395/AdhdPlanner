@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { CalendarDays, CheckCircle2, Clock3, Plus } from "lucide-react";
 import { getLocalDateKey } from "@adhd-planner/core";
 import { PageShell } from "../components/PageShell.jsx";
@@ -9,6 +10,7 @@ import { useAuthStore } from "../store/authStore.js";
 import { notify } from "../lib/toast.js";
 
 export default function DailyPlanner() {
+  const navigate = useNavigate();
   const user = useAuthStore((state) => state.user);
   const timeZone = user?.timeZone || user?.timezone || "Africa/Casablanca";
   const [date, setDate] = useState(() =>
@@ -278,8 +280,9 @@ export default function DailyPlanner() {
                     </button>
                     <div>
                       <strong>{task.title}</strong>
-                      <small>{task.scheduledStart ? new Date(task.scheduledStart).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Unscheduled"} · {task.estimatedMinutes ?? "Flexible"} min</small>
+                      <small>{task.scheduledStart ? new Date(task.scheduledStart).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "Unscheduled"} · {task.estimatedMinutes ?? "Flexible"} min · {task.energyRequired || "medium"} energy</small>
                     </div>
+                    <button className="text-button" onClick={() => navigate(`/focus?task=${task._id}`)}>Focus</button>
                   </div>
                 ))}
                 {completed.length > 0 && (

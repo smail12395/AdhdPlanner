@@ -2,6 +2,20 @@
 
 Updated: 2026-12-27
 
+## ADHD focus and deployment preparation
+
+- Extended the existing Brain Dump conversion and task form with energy levels.
+- Added Focus space with energy/time suggestions, a resumable timer, and
+  explicitly saved session history. Daily Planner and Overview link to Focus.
+- Added `GET` and `POST /api/v1/focus-sessions` and shared validation.
+- Refreshed typography, spacing, surfaces, dashboard styling, and responsive
+  focus layouts while retaining the existing theme controls.
+- Added a Vercel Express entry point and frontend route rewrites. See
+  `docs/VERCEL.md` for the two-project deployment setup and plan limitations.
+- API contracts are documented in `docs/API.md`.
+- Verification completed with `npm test` (21 passing) and `npm run build`.
+  Live Vercel deployment and database-backed focus flows remain unverified.
+
 ## Executive summary
 
 The existing application has been polished without introducing new hubs or

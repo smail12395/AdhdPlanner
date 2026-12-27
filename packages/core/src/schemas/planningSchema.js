@@ -30,6 +30,7 @@ export const inboxCreateSchema = z.object({
 export const inboxUpdateSchema = inboxCreateSchema.partial();
 
 export const inboxConvertSchema = z.object({
+  energyRequired: z.enum(["low", "medium", "high"]).optional(),
   title: z.string().trim().min(1).max(160).optional(),
   description: z.string().trim().max(2000).optional(),
   priority: z.enum(["low", "medium", "high"]).optional(),

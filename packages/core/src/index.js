@@ -5,3 +5,4 @@ export * from "./schemas/planningSchema.js";
 export * from "./tasks/taskLogic.js";
 export * from "./timezones/timeZone.js";
 export * from "./planning/recurrence.js";
+export * from "./schemas/focusSchema.js";

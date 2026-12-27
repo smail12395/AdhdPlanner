@@ -56,6 +56,7 @@ export const inboxService = {
         title: data.title ?? item.title,
         description: data.description ?? item.notes,
         priority: data.priority ?? item.priority,
+        energyRequired: data.energyRequired ?? "medium",
         category: data.category ?? item.category,
         estimatedMinutes:
           data.estimatedMinutes !== undefined
