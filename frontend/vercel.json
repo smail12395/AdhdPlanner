@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/v1/:path*",
-      "destination": "https://adhdplanner33-c6fc.vercel.app/api/v1/:path*"
+      "destination": "https://adhdplaneroriginal-h9b2.vercel.app/api/v1/:path*"
     },
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ]
